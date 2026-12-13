@@ -1,6 +1,5 @@
-name: Build narr for Windows
-on:
-  workflow_dispatch: # 允许手动触发
+name: Build
+on: workflow_dispatch
 
 jobs:
   build:
@@ -10,10 +9,9 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: 'stable'
-      - name: Build Windows executable
-        run: go build -o narr.exe
-    - name: Upload artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: narr-windows
-        path: narr.exe
+      - run: choco install make -y
+      - run: make build_all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narr-windows
+          path: bin/
